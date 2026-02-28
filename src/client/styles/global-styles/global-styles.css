@@ -1,0 +1,132 @@
+:root {
+  --rememberScrollY: 1;
+  --expandableTableCellWidth: 200px;
+  --expandableTableCellWidthMinScreen1400: 400px;
+  --expandableTableCellWidthMinScreen1700: 750px;
+  --expandableTableCellWidthMinScreen2000: 1000px;
+}
+
+html {
+  overflow-x: hidden;
+}
+
+html,
+body {
+  /* font-size: 6.25%; */
+  /* font-size: calc(15rem + 1vmin); */
+  box-sizing: border-box;
+  min-height: 100%;
+  min-height: 100vh;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: 'Open sans', sans-serif;
+  font-weight: 400;
+  color: black;
+  background: linear-gradient(
+    to bottom right,
+    #0f172a 0%,
+    #581c87 50%,
+    #0f172a 100%
+  );
+  background-attachment: fixed;
+}
+
+*,
+*:before,
+*:after {
+  box-sizing: border-box;
+  font-family: 'Open sans', sans-serif;
+  /* font-weight: 400; */
+  /* color: #282828; */
+}
+
+#__next {
+  min-height: 100%;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.__Overflow__Hidden__ {
+  overflow: hidden;
+}
+
+html.__Overflow__Hidden__,
+body.__Overflow__Hidden__ {
+  height: 100vh;
+}
+
+svg {
+  user-select: none;
+}
+
+a {
+  text-decoration: none;
+}
+
+span.requiredAsterisk {
+  font: normal normal 600 14px/20px Open Sans;
+  letter-spacing: 0px;
+  color: #d60808;
+}
+
+.flex_stretch {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0%;
+}
+
+.text_justify {
+  text-align: justify;
+}
+
+/* tables */
+.table_hide_cell_data {
+  overflow: hidden;
+  max-height: 70px;
+  min-width: var(--expandableTableCellWidth);
+  width: auto;
+}
+
+.table_hide_cell_data .table_not_expandable_cell {
+  max-width: 100%;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.table_display_cell_data {
+  min-width: var(--expandableTableCellWidth);
+  width: auto;
+  word-break: break-word;
+}
+
+@media screen and (max-width: 1399.98px) {
+  .table_hide_cell_data,
+  .table_display_cell_data {
+    max-width: var(--expandableTableCellWidth);
+  }
+}
+
+@media screen and (min-width: 1400px) {
+  .table_hide_cell_data,
+  .table_display_cell_data {
+    max-width: var(--expandableTableCellWidthMinScreen1400);
+  }
+}
+
+@media screen and (min-width: 1700px) {
+  .table_hide_cell_data,
+  .table_display_cell_data {
+    max-width: var(--expandableTableCellWidthMinScreen1700);
+  }
+}
+
+@media screen and (min-width: 2000px) {
+  .table_hide_cell_data,
+  .table_display_cell_data {
+    max-width: var(--expandableTableCellWidthMinScreen2000);
+  }
+}

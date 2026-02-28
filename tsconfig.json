@@ -1,0 +1,40 @@
+{
+  "compilerOptions": {
+    "target": "es5",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "forceConsistentCasingInFileNames": true,
+    "noEmit": true,
+    "incremental": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "node",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "preserve",
+    "baseUrl": "./",
+    "paths": {
+      "@pages/*": ["./src/pages/*"],
+
+      // global only
+      "underscore": ["lodash"],
+      "@gPublic/*": ["./public/*"],
+      "@gConstants/*": ["./src/constants/*"],
+      "@gTypes/*": ["./src/types/*"],
+      "@gUtils/*": ["./src/utils/*"],
+
+      // client only
+      "@cClients/*": ["./src/client/clients/*"],
+      "@cComponents/*": ["./src/client/components/*"],
+      "@cHooks/*": ["./src/client/hooks/*"],
+      "@cIcons/*": ["./src/client/icons/*"],
+      "@cLib/*": ["./src/client/lib/*"],
+      "@cStore/*": ["./src/client/store/*"],
+      "@cStyles/*": ["./src/client/styles/*"]
+    }
+  },
+  "include": ["next-env.d.ts", "src"],
+  "exclude": ["node_modules", ".next", "dist", "build"]
+}
