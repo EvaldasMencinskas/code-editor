@@ -34,24 +34,36 @@ const instructionsData: Instruction[] = [
         Užveskite pelės žymeklį ant{' '}
         <span className="instruction_highlight_red">raudonai</span> ar{' '}
         <span className="instruction_highlight_yellow">geltonai</span> pažymėtos
-        eilutės
+        eilutės kairėje pusėje. Spauskite ant eilutės numerio, kad
+        užfiksuotumėte pranešimą ir galėtumėte jį perskaityti
       </>
     )
   },
   {
     id: 5,
+    title: 'Užfiksuoti pranešimą',
+    content: (
+      <>
+        Spauskite ant eilutės numerio su klaida ar įspėjimu, kad pranešimas
+        liktų ekrane. Uždaryti galite paspaudę <kbd>Esc</kbd> arba{' '}
+        <span className="instruction_highlight_blue">✕</span> mygtuką
+      </>
+    )
+  },
+  {
+    id: 6,
     title: 'Redaguoti kodą',
     content:
       'Tiesiogiai keiskite kodą redaktoriuje - visi pakeitimai įsigalios iš karto'
   },
   {
-    id: 6,
+    id: 7,
     title: 'Ištrinti anotaciją',
     content:
       'Užveskite pelę ant anotacijos dešiniame panely ir spauskite šiukšliadėžės ikoną'
   },
   {
-    id: 7,
+    id: 8,
     title: 'Paieška',
     content: (
       <>
@@ -61,7 +73,7 @@ const instructionsData: Instruction[] = [
     )
   },
   {
-    id: 8,
+    id: 9,
     title: 'Keli žymekliai',
     content: (
       <>

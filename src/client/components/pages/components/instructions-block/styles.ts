@@ -138,6 +138,12 @@ export const StyledInstructionsBlock = styled.div`
     font-weight: 600;
   }
 
+  .instruction_highlight_blue {
+    color: #60a5fa;
+    font-weight: 600;
+    font-size: 16px;
+  }
+
   ${med.max.md} {
     .instructions_container {
       margin-top: 24px;

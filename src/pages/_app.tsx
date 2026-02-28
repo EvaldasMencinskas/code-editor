@@ -1,7 +1,6 @@
 import '@cStyles/global-styles/global-fonts.css';
 import '@cStyles/global-styles/global-styles.css';
 import '@cStyles/global-styles/global-scrollbar.css';
-import '@cStyles/global-styles/global-modal.css';
 
 import { AppHead } from '@cComponents/layout/app-head';
 import { AppCheck } from '@cComponents/utils/hoc/app-check';

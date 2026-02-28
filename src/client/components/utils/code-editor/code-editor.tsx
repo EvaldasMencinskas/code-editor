@@ -21,6 +21,7 @@ export const CodeEditor = ({
   const editorRef = useRef<HTMLDivElement>(null);
   const viewRef = useRef<EditorView | null>(null);
   const [hoveredAnnotations, setHoveredAnnotations] = useState<any[]>([]);
+  const [pinnedAnnotations, setPinnedAnnotations] = useState<any[]>([]);
   const [clickedLineStart, setClickedLineStart] = useState<number | null>(null);
 
   // Use refs to store current values for use in closures
@@ -105,6 +106,7 @@ export const CodeEditor = ({
     viewRef,
     annotationsRef,
     setHoveredAnnotations,
+    setPinnedAnnotations,
     language
   });
 
@@ -119,18 +121,60 @@ export const CodeEditor = ({
 
   useEditorValueSync({ viewRef, value });
 
+  // Close pinned tooltip on Escape or click outside
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setPinnedAnnotations([]);
+      }
+    };
+
+    const handleClickOutside = (e: MouseEvent) => {
+      const target = e.target as HTMLElement;
+      const isTooltip = target.closest('.tooltip_container');
+      const isGutter = target.closest('.cm-gutters');
+
+      if (!isTooltip && !isGutter) {
+        setPinnedAnnotations([]);
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('mousedown', handleClickOutside);
+
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, []);
+
+  // Show pinned or hovered annotations
+  const displayedAnnotations =
+    pinnedAnnotations.length > 0 ? pinnedAnnotations : hoveredAnnotations;
+
   return (
     <StyledCodeEditor className={className} $height={height}>
       <div className="codemirror_wrapper" ref={editorRef} />
-      {hoveredAnnotations.length > 0 && (
-        <div className="tooltip_container">
-          {hoveredAnnotations.map((annotation, index) => (
+      {displayedAnnotations.length > 0 && (
+        <div
+          className={`tooltip_container ${pinnedAnnotations.length > 0 ? 'pinned' : ''}`}
+        >
+          {pinnedAnnotations.length > 0 && (
+            <button
+              className="tooltip_close"
+              onClick={() => setPinnedAnnotations([])}
+              aria-label="Close tooltip"
+            >
+              ✕
+            </button>
+          )}
+          {displayedAnnotations.map((annotation, index) => (
             <div
               key={annotation.id || index}
               className={`tooltip tooltip_${annotation.type}`}
               style={{
                 marginBottom:
-                  index < hoveredAnnotations.length - 1 ? '8px' : '0'
+                  index < displayedAnnotations.length - 1 ? '8px' : '0'
               }}
             >
               {annotation.title && (
